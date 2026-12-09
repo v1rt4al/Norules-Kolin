@@ -48,7 +48,6 @@
             overflow-x: hidden;
         }
 
-        /* ===== CYBERPUNK GRID OVERLAY ===== */
         body::before {
             content: '';
             position: fixed;
@@ -63,7 +62,6 @@
             -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
         }
 
-        /* ===== SCANLINES ===== */
         body::after {
             content: '';
             position: fixed;
@@ -168,7 +166,6 @@
             display: inline-block;
         }
 
-        /* glitch-эффект через псевдоэлементы */
         .header .logo::before,
         .header .logo::after {
             content: attr(data-text);
@@ -253,7 +250,6 @@
             100% { opacity: 0.3; }
         }
 
-        /* угловые акценты */
         .section::after {
             content: '';
             position: absolute;
@@ -661,44 +657,63 @@
         /* ===== LIMITS ===== */
         .limits-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 0.8rem;
-            margin: 0.5rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.9rem;
+            margin: 0.8rem 0;
         }
 
         .limits-grid .limit-item {
-            background: var(--bg-card);
-            padding: 0.7rem;
-            border-radius: 10px;
+            background: linear-gradient(160deg, var(--bg-card), var(--bg-deep));
+            padding: 1.1rem 0.8rem;
+            border-radius: 12px;
             text-align: center;
             border: 1px solid var(--border);
             transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .limits-grid .limit-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-strong), var(--neon-pink), var(--neon-cyan));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition);
         }
 
         .limits-grid .limit-item:hover {
             border-color: var(--border-glow);
-            transform: scale(1.05);
+            transform: translateY(-5px) scale(1.03);
             box-shadow:
-                0 6px 20px rgba(192, 38, 211, 0.3),
+                0 8px 24px rgba(192, 38, 211, 0.35),
                 0 0 30px rgba(232, 121, 249, 0.2);
         }
 
+        .limits-grid .limit-item:hover::before { transform: scaleX(1); }
+
         .limits-grid .limit-item .num {
-            font-size: 1.9rem;
+            font-size: 2.1rem;
             font-weight: 700;
             color: var(--accent);
             transition: all var(--transition);
-            text-shadow: 0 0 12px rgba(192, 132, 252, 0.5);
+            text-shadow: 0 0 14px rgba(192, 132, 252, 0.6);
+            line-height: 1.2;
         }
 
         .limits-grid .limit-item:hover .num {
             color: var(--neon-cyan);
-            text-shadow: 0 0 16px rgba(34, 211, 238, 0.8);
+            text-shadow:
+                0 0 16px rgba(34, 211, 238, 0.9),
+                0 0 30px rgba(34, 211, 238, 0.5);
         }
 
         .limits-grid .limit-item .label {
             color: var(--text-dim);
             font-size: 0.85rem;
+            margin-top: 0.2rem;
         }
 
         /* ===== STEPS ===== */
@@ -845,39 +860,34 @@
             box-shadow: 0 0 10px rgba(244, 114, 182, 0.4);
         }
 
-        /* ===== STAFF ===== */
-        .staff-layout {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            margin: 1rem 0;
-        }
-
-        .staff-embed-wrapper {
+        /* ===== STAFF — ОДНА БОЛЬШАЯ ТАБЛИЦА ===== */
+        .staff-big-wrapper {
             position: relative;
             width: 100%;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--border);
             background: var(--bg-card);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(168, 85, 247, 0.15);
             transition: all var(--transition);
             display: flex;
             flex-direction: column;
+            margin: 1rem 0;
         }
 
-        .staff-embed-wrapper:hover {
+        .staff-big-wrapper:hover {
             border-color: var(--border-glow);
             box-shadow:
-                0 12px 40px rgba(192, 38, 211, 0.3),
-                0 0 40px rgba(168, 85, 247, 0.2);
-            transform: translateY(-3px);
+                0 12px 40px rgba(192, 38, 211, 0.35),
+                0 0 50px rgba(232, 121, 249, 0.25);
         }
 
-        .staff-embed-wrapper iframe {
+        .staff-big-wrapper iframe {
             display: block;
             width: 100%;
-            height: 480px;
+            height: 800px;
             border: none;
             background: #fff;
         }
@@ -888,7 +898,7 @@
             gap: 0.6rem;
             align-items: center;
             justify-content: space-between;
-            padding: 0.7rem 1.1rem;
+            padding: 0.9rem 1.3rem;
             background: rgba(8, 4, 15, 0.9);
             border-bottom: 1px solid var(--border);
         }
@@ -896,7 +906,8 @@
         .staff-toolbar .title {
             color: var(--accent-soft);
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
+            letter-spacing: 0.5px;
         }
 
         .staff-toolbar .live-dot {
@@ -921,11 +932,11 @@
             display: inline-block;
             background: linear-gradient(135deg, var(--accent-strong), var(--neon-pink));
             color: #fff;
-            padding: 0.35rem 0.9rem;
+            padding: 0.4rem 1.1rem;
             border-radius: 20px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             transition: all var(--transition);
             box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
         }
@@ -979,7 +990,7 @@
             text-shadow: 0 0 8px var(--neon-cyan);
         }
 
-        /* ===== КРАСИВАЯ ПОДПИСЬ — КИБЕРПАНК ===== */
+        /* ===== CREDIT ===== */
         .credit {
             display: flex;
             justify-content: center;
@@ -1001,7 +1012,6 @@
                 inset 0 1px 0 rgba(232, 121, 249, 0.1);
         }
 
-        /* бегущий неоновый блик */
         .credit::before {
             content: '';
             position: absolute;
@@ -1017,7 +1027,6 @@
             100% { left: 100%; }
         }
 
-        /* угловые неоновые скобки */
         .credit::after {
             content: '';
             position: absolute;
@@ -1104,7 +1113,7 @@
             .step { padding: 0.6rem 1rem 0.6rem 2.5rem; font-size: 0.85rem; }
             .step .num { width: 1.5rem; height: 1.5rem; font-size: 0.65rem; left: 0.5rem; }
             .event-grid { grid-template-columns: 1fr; }
-            .staff-embed-wrapper iframe { height: 400px; }
+            .staff-big-wrapper iframe { height: 550px; }
             .staff-toolbar { flex-direction: column; align-items: stretch; text-align: center; }
             body::before { background-size: 30px 30px; }
         }
@@ -1115,6 +1124,7 @@
 
     <!-- ===== NAV ===== -->
     <div class="nav-bar" id="top">
+        <a href="#limits">Лимиты</a>
         <a href="#ranks">Ранги</a>
         <a href="#promotion">Повышение</a>
         <a href="#punishments">Наказания</a>
@@ -1128,6 +1138,40 @@
     <div class="header">
         <div class="logo">Брифинг администрации KL|NoRules</div>
         <div class="sub">Система рангов, наказаний и правил</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ЛИМИТЫ АДМИНИСТРАЦИИ (в начале) -->
+    <!-- ============================================================ -->
+    <div class="section" id="limits">
+        <div class="section-title">Лимиты администрации</div>
+
+        <div class="info-box">
+            Максимальное количество мест на каждой должности административного состава сервера NoRules.
+        </div>
+
+        <div class="limits-grid">
+            <div class="limit-item">
+                <div class="num">10</div>
+                <div class="label">Администраторов</div>
+            </div>
+            <div class="limit-item">
+                <div class="num">7</div>
+                <div class="label">Старших администраторов</div>
+            </div>
+            <div class="limit-item">
+                <div class="num">4</div>
+                <div class="label">Ведущих администраторов</div>
+            </div>
+            <div class="limit-item">
+                <div class="num">2</div>
+                <div class="label">Эксперт-администраторов</div>
+            </div>
+        </div>
+
+        <div style="color: var(--text-dim); font-size: 0.85rem; text-align: center; margin-top: 0.5rem;">
+            Стажёры не учитываются в лимите
+        </div>
     </div>
 
     <!-- ============================================================ -->
@@ -1366,29 +1410,6 @@
         </div>
 
         <div style="color: #fb923c; font-size: 0.85rem;">При невыполнении — предупреждение за неактивность.</div>
-
-        <div class="group-title">▸ Лимиты состава</div>
-
-        <div class="limits-grid">
-            <div class="limit-item">
-                <div class="num">10</div>
-                <div class="label">Администраторов</div>
-            </div>
-            <div class="limit-item">
-                <div class="num">7</div>
-                <div class="label">Старших администраторов</div>
-            </div>
-            <div class="limit-item">
-                <div class="num">4</div>
-                <div class="label">Ведущих администраторов</div>
-            </div>
-            <div class="limit-item">
-                <div class="num">2</div>
-                <div class="label">Эксперт-администраторов</div>
-            </div>
-        </div>
-
-        <div style="color: #9d8bc4; font-size: 0.85rem;">Стажёры не учитываются в лимите.</div>
 
         <div class="group-title">▸ Алгоритм проведения разборок</div>
 
@@ -1670,64 +1691,31 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- СОСТАВ — три таблицы в столбик -->
+    <!-- СОСТАВ — ОДНА БОЛЬШАЯ ТАБЛИЦА -->
     <!-- ============================================================ -->
     <div class="section" id="staff">
         <div class="section-title">Состав администрации</div>
 
         <div class="info-box">
-            Актуальные данные о составе администрации. Все таблицы обновляются в реальном времени — изменения, внесённые в Google Таблицу, сразу отображаются здесь.
+            Актуальные данные о составе администрации. Таблица обновляется в реальном времени — изменения, внесённые в Google Таблицу, сразу отображаются здесь. Переключаться между листами можно через вкладки внизу таблицы.
         </div>
 
-        <div class="staff-layout">
-            <!-- Таблица 1 -->
-            <div class="staff-embed-wrapper">
-                <div class="staff-toolbar">
-                    <div class="title"><span class="live-dot"></span>Состав — лист 1</div>
-                    <a href="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit?gid=0#gid=0"
-                       target="_blank" rel="noopener" class="open-btn">↗ Открыть</a>
-                </div>
-                <iframe
-                    src="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit?gid=0&single=true&widget=true&headers=false"
-                    title="Состав администрации — лист 1"
-                    loading="lazy"
-                    referrerpolicy="no-referrer">
-                </iframe>
+        <div class="staff-big-wrapper">
+            <div class="staff-toolbar">
+                <div class="title"><span class="live-dot"></span>LIVE — таблица синхронизирована</div>
+                <a href="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit"
+                   target="_blank" rel="noopener" class="open-btn">📊 Открыть в Google Sheets</a>
             </div>
-
-            <!-- Таблица 2 -->
-            <div class="staff-embed-wrapper">
-                <div class="staff-toolbar">
-                    <div class="title"><span class="live-dot"></span>Состав — лист 2</div>
-                    <a href="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit?gid=691926653#gid=691926653"
-                       target="_blank" rel="noopener" class="open-btn">↗ Открыть</a>
-                </div>
-                <iframe
-                    src="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit?gid=691926653&single=true&widget=true&headers=false"
-                    title="Состав администрации — лист 2"
-                    loading="lazy"
-                    referrerpolicy="no-referrer">
-                </iframe>
-            </div>
-
-            <!-- Таблица 3 -->
-            <div class="staff-embed-wrapper">
-                <div class="staff-toolbar">
-                    <div class="title"><span class="live-dot"></span>Состав — лист 3</div>
-                    <a href="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit?gid=369947896#gid=369947896"
-                       target="_blank" rel="noopener" class="open-btn">↗ Открыть</a>
-                </div>
-                <iframe
-                    src="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit?gid=369947896&single=true&widget=true&headers=false"
-                    title="Состав администрации — лист 3"
-                    loading="lazy"
-                    referrerpolicy="no-referrer">
-                </iframe>
-            </div>
+            <iframe
+                src="https://docs.google.com/spreadsheets/d/18pR2LiLUsGVB_m_P0RAx2b5DfoT_0rt8OodPg6Hurl4/edit?widget=true&headers=false"
+                title="Состав администрации KL NoRules"
+                loading="lazy"
+                referrerpolicy="no-referrer">
+            </iframe>
         </div>
 
         <div class="staff-note">
-            * Таблицы встроены из Google Sheets и обновляются автоматически при изменении исходного документа.
+            * Таблица встроена из Google Sheets и обновляется автоматически. Для переключения между листами используйте вкладки в нижней части таблицы.
         </div>
     </div>
 
